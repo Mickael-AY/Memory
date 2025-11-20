@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Layout principal
  * -----------------
@@ -8,6 +9,7 @@
 ?>
 <!doctype html>
 <html lang="fr">
+
 <head>
   <meta charset="utf-8">
 
@@ -18,16 +20,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/assets/global.css">
   <!-- (Optionnel) Ajout d’un peu de style basique -->
- 
+
 </head>
 
 <body>
   <!-- Menu de navigation global -->
   <nav>
-    <a href="/">Accueil</a> | 
-
-    <a href="/articles">Articles</a>
-    <a href="/about">À propos</a>
+    <a href="/">Accueil</a>
   </nav>
 
   <!-- Contenu principal injecté depuis BaseController -->
@@ -35,4 +34,5 @@
     <?= $content ?>
   </main>
 </body>
+
 </html>

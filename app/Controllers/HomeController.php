@@ -28,8 +28,4 @@ class HomeController extends BaseController
         ]);
     }
 
-    public function about(): void {
-        $this->render('home/about', [
-            'title' => 'À propos de nous!' ]);
-    }
 }
