@@ -27,22 +27,22 @@ class HomeController extends BaseController
     public function preview(): void
     {
         $cards = [
-            'kratos' => 'Kratos',
-            'axe' => 'Hache Leviathan',
-            'blades' => 'Lames du Chaos',
-            'atreus' => 'Atreus',
-            'midgard' => 'Midgard',
-            'yggdrasil' => 'Yggdrasil',
-            'thor' => 'Mjolnir',
-            'odin' => 'Odin',
-            'valkyrie' => 'Valkyrie',
-            'draugr' => 'Draugr',
-            'jormungandr' => 'Jörmungandr',
-            'fenrir' => 'Fenrir',
-            'rune' => 'Rune',
-            'asgard' => 'Asgard',
-            'mimir' => 'Mimir',
-            'freya' => 'Freya'
+            'lame du chaos' => 'Lame du Chaos',
+            'axe' => 'Baldur',
+            'blades' => 'God of War',
+            'atreus' => 'père & fils',
+            'hache' => 'Hache Leviathan',
+            'PortraitMimir' => 'Mimir',
+            'thor' => 'Kratos',
+            'odin' => 'Jörmungandr',
+            'Creating-the-Valkyries' => 'Valkyrie',
+            'draugr' => 'Angrboda',
+            'jormungandr' => 'Atreus',
+            'fenrir-1' => 'Fenrir',
+            'rune' => 'Racknarök',
+            'Odin-' => 'Odin',
+            'mimir' => 'Thor',
+            'freya-1' => 'Freya'
         ];
         $this->render('home/preview', compact('cards'));
     }

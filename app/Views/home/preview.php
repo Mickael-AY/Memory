@@ -7,6 +7,7 @@
         max-width: 1200px;
         margin: 0 auto;
     }
+
     .preview-card {
         text-align: center;
         padding: 20px;
@@ -15,17 +16,21 @@
         border-radius: 10px;
         transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
+
     .preview-card:hover {
         transform: scale(1.05);
         box-shadow: 0 10px 30px rgba(201, 169, 97, 0.4);
     }
+
     .preview-card img {
-        width: 100px;
+        width: 120px;
         height: 100px;
         object-fit: contain;
         filter: drop-shadow(0 0 10px rgba(201, 169, 97, 0.5));
         margin-bottom: 10px;
+       
     }
+
     .preview-card p {
         color: #c9a961;
         font-family: 'Cinzel', serif;
