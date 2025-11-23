@@ -1,4 +1,5 @@
 <?php
+
 namespace Core;
 
 /**
@@ -36,5 +37,17 @@ class BaseController
 
         // Inclusion du layout de base, qui va utiliser la variable $content pour afficher la vue
         require __DIR__ . '/../app/Views/layouts/base.php';
+    }
+
+    /**
+     * Redirige vers une URL
+     *
+     * @param string $path Chemin de redirection
+     * @return void
+     */
+    protected function redirect(string $path): void
+    {
+        header("Location: $path");
+        exit;
     }
 }

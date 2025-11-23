@@ -3,29 +3,133 @@
 namespace App\Controllers;
 
 use Core\BaseController;
+use App\Models\User;
+use App\Models\Card;
+use App\Models\Score;
 
 /**
- * Classe HomeController
- * ----------------------
- * Contrôleur responsable de la gestion de la page d'accueil.
- * Hérite de BaseController afin de bénéficier des méthodes utilitaires
- * comme render() pour afficher les vues.
+ * Classe GameController
+ * ---------------------
+ * Contrôleur principal du jeu Memory
+ * Gère le démarrage, le déroulement et la fin des parties
  */
 class GameController extends BaseController
 {
     /**
-     * Action principale (point d'entrée de la page d'accueil)
-     *
-     * @return void
+     * Démarrage d'une nouvelle partie
+     * POST : username, pairs (nombre de paires)
      */
-    public function index(): void
+    public function start(): void
     {
-        // Appelle la méthode render() de BaseController
-        // - Charge la vue "app/Views/home/index.php"
-        // - Injecte le tableau de paramètres (ici, une variable $title utilisable dans la vue)
-        // - Insère le contenu de la vue dans le layout global "base.php"
-        $this->render('game/index', [
-            'title' => 'Page du jeu'
-        ]);
+        // Récupération des données POST
+        $username = trim($_POST['username'] ?? '');
+        $pairs = (int)($_POST['pairs'] ?? 6);
+
+        // Validation du nombre de paires (minimum 3, maximum 12)
+        if ($pairs < 3) $pairs = 3;
+        if ($pairs > 12) $pairs = 12;
+
+        // Création ou récupération de l'utilisateur
+        $userModel = new User();
+        $user = $userModel->findOrCreate($username ?: 'Invité');
+
+        // Génération des cartes
+        $available = $this->getAvailableValues();
+        shuffle($available);
+        $selected = array_slice($available, 0, $pairs);
+
+        // Création des paires de cartes
+        $cards = [];
+        $id = 1;
+        foreach ($selected as $val) {
+            $cards[] = (new Card($id++, $val))->toArray();
+            $cards[] = (new Card($id++, $val))->toArray();
+        }
+        shuffle($cards);
+
+        // Sauvegarde en session
+        $_SESSION['user'] = $user;
+        $_SESSION['cards'] = $cards;
+        $_SESSION['pairs'] = $pairs;
+        $_SESSION['moves'] = 0;
+        $_SESSION['start_time'] = time();
+
+        $this->redirect('/play');
+    }
+
+    /**
+     * Affichage du plateau de jeu
+     */
+    public function play(): void
+    {
+        // Vérifier qu'une partie est en cours
+        if (!isset($_SESSION['cards']) || empty($_SESSION['cards'])) {
+            $this->redirect('/');
+            return;
+        }
+
+        // Récupération des données de la partie
+        $cards = $_SESSION['cards'] ?? [];
+        $pairs = $_SESSION['pairs'] ?? 6;
+        $moves = $_SESSION['moves'] ?? 0;
+
+        $this->render('game/play', compact('cards', 'pairs', 'moves'));
+    }
+
+    /**
+     * Fin de partie et sauvegarde du score
+     * POST : moves, time_seconds
+     */
+    public function finish(): void
+    {
+        // Vérifier qu'une partie était en cours
+        if (!isset($_SESSION['pairs'])) {
+            $this->redirect('/');
+            return;
+        }
+
+        // Récupération des données de score
+        $moves = (int)($_POST['moves'] ?? ($_SESSION['moves'] ?? 0));
+        $time = (int)($_POST['time_seconds'] ?? (time() - ($_SESSION['start_time'] ?? time())));
+        $pairs = $_SESSION['pairs'] ?? 0;
+        $userId = $_SESSION['user']['id'] ?? null;
+
+        // Sauvegarde du score
+        $score = new Score();
+        $score->save($userId, $pairs, $moves, $time);
+
+        // Nettoyage de la session
+        unset($_SESSION['cards']);
+        unset($_SESSION['pairs']);
+        unset($_SESSION['moves']);
+        unset($_SESSION['start_time']);
+
+        $this->render('game/result', ['moves' => $moves, 'time' => $time, 'pairs' => $pairs]);
+    }
+
+    /**
+     * Retourne les valeurs/symboles disponibles pour les cartes
+     * Thème God of War / Mythologie Nordique
+     */
+    private function getAvailableValues(): array
+    {
+        return [
+            'kratos',      // Kratos
+            'axe',         // Hache Leviathan
+            'blades',      // Lames du Chaos
+            'atreus',      // Atreus
+            'midgard',     // Symbole Midgard
+            'yggdrasil',   // Arbre Yggdrasil
+            'thor',        // Mjolnir
+            'odin',        // Symbole Odin
+            'valkyrie',    // Valkyrie
+            'draugr',      // Draugr
+            'jormungandr', // Serpent Jörmungandr
+            'fenrir',      // Loup Fenrir
+            'rune',        // Rune nordique
+            'asgard',      // Asgard
+            'mimir',       // Tête de Mimir
+            'freya'        // Freya
+        ];
     }
 }

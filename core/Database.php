@@ -1,4 +1,5 @@
 <?php
+
 namespace Core;
 
 use PDO;
@@ -32,7 +33,7 @@ class Database
             $dsn = $dsn = "mysql:host={$_ENV['DB_HOST']};port={$_ENV['DB_PORT']};dbname={$_ENV['DB_NAME']};charset=utf8mb4";
             $user = $_ENV['DB_USER'];
             $pass = $_ENV['DB_PASSWORD'];
-           
+
 
             try {
                 // Création de l'instance PDO avec options
@@ -49,5 +50,15 @@ class Database
 
         // Retourne toujours la même instance PDO
         return self::$pdo;
+    }
+
+    /**
+     * Alias de getPdo() pour compatibilité
+     * 
+     * @return PDO
+     */
+    public static function getInstance(): PDO
+    {
+        return self::getPdo();
     }
 }

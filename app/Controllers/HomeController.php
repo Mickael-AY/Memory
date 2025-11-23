@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Controllers;
 
 use Core\BaseController;
@@ -6,26 +7,43 @@ use Core\BaseController;
 /**
  * Classe HomeController
  * ----------------------
- * Contrôleur responsable de la gestion de la page d'accueil.
- * Hérite de BaseController afin de bénéficier des méthodes utilitaires
- * comme render() pour afficher les vues.
+ * Contrôleur responsable de la page d'accueil
  */
 class HomeController extends BaseController
 {
     /**
-     * Action principale (point d'entrée de la page d'accueil)
-     *
-     * @return void
+     * Page d'accueil - Formulaire de démarrage
      */
     public function index(): void
     {
-        // Appelle la méthode render() de BaseController
-        // - Charge la vue "app/Views/home/index.php"
-        // - Injecte le tableau de paramètres (ici, une variable $title utilisable dans la vue)
-        // - Insère le contenu de la vue dans le layout global "base.php"
         $this->render('home/index', [
-            'title' => 'GAME MEMORY',
+            'title' => 'Memory - God of War Edition',
         ]);
     }
 
+    /**
+     * Page de preview des cartes disponibles
+     */
+    public function preview(): void
+    {
+        $cards = [
+            'kratos' => 'Kratos',
+            'axe' => 'Hache Leviathan',
+            'blades' => 'Lames du Chaos',
+            'atreus' => 'Atreus',
+            'midgard' => 'Midgard',
+            'yggdrasil' => 'Yggdrasil',
+            'thor' => 'Mjolnir',
+            'odin' => 'Odin',
+            'valkyrie' => 'Valkyrie',
+            'draugr' => 'Draugr',
+            'jormungandr' => 'Jörmungandr',
+            'fenrir' => 'Fenrir',
+            'rune' => 'Rune',
+            'asgard' => 'Asgard',
+            'mimir' => 'Mimir',
+            'freya' => 'Freya'
+        ];
+        $this->render('home/preview', compact('cards'));
+    }
 }

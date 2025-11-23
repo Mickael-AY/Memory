@@ -1,10 +1,7 @@
 <?php
 
 /**
- * Layout principal
- * -----------------
- * Ce fichier définit la structure HTML commune à toutes les pages.
- * Il inclut dynamiquement le contenu spécifique à chaque vue via la variable $content.
+ * Layout principal - Thème God of War
  */
 ?>
 <!doctype html>
@@ -12,27 +9,43 @@
 
 <head>
   <meta charset="utf-8">
-
-  <!-- Titre de la page (sécurisé avec htmlspecialchars, valeur par défaut si non défini) -->
-  <title><?= isset($title) ? htmlspecialchars($title, ENT_QUOTES, 'UTF-8') : 'Mini MVC' ?></title>
-
-  <!-- Bonne pratique : rendre le site responsive -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="/assets/global.css">
-  <!-- (Optionnel) Ajout d’un peu de style basique -->
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><?= isset($title) ? htmlspecialchars($title, ENT_QUOTES, 'UTF-8') : 'Memory - God of War Edition' ?></title>
+  <link rel="stylesheet" href="/assets/godofwar.css">
 </head>
 
 <body>
-  <!-- Menu de navigation global -->
-  <nav>
-    <a href="/">Accueil</a>
-  </nav>
+  <header>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+      <div>
+        <a href="/">⚔️ Memory</a>
+        <span style="color: #8b6f47;">|</span>
+        <a href="/preview">👁️ Cartes</a>
+        <span style="color: #8b6f47;">|</span>
+        <a href="/leaderboard">🏆 Classement</a>
+      </div>
+      <?php if (isset($_SESSION['user'])): ?>
+        <div>
+          <a href="/profile">🛡️ <?= htmlspecialchars($_SESSION['user']['username']) ?></a>
+        </div>
+      <?php endif; ?>
+    </div>
+  </header>
 
-  <!-- Contenu principal injecté depuis BaseController -->
   <main>
     <?= $content ?>
   </main>
+
+  <footer class="game-footer">
+    <p>
+      ⚔️ Memory Game - God of War Edition |
+      <a href="https://github.com/Mickael-AY/Memory" target="_blank" rel="noopener noreferrer">
+        📦 Repository GitHub
+      </a>
+    </p>
+  </footer>
+
+  <script src="/assets/js/game.js"></script>
 </body>
 
 </html>

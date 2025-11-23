@@ -1,17 +1,31 @@
-<?php
+<h1>⚔️ MEMORY ⚔️</h1>
 
-/**
- * Vue : Page d'accueil
- * ---------------------
- * Cette vue reçoit une variable $title optionnelle
- * transmise par le HomeController.
- */
-?>
-<h1>
-  <!-- On sécurise le titre avec htmlspecialchars et on définit une valeur par défaut -->
-  <?= htmlspecialchars($title ?? 'Accueil', ENT_QUOTES, 'UTF-8') ?>
-</h1>
+<div style="text-align: center; margin-bottom: 20px; font-family: 'Cinzel', serif; color: #c9a961; font-size: 1.3em; text-shadow: 0 0 10px rgba(201, 169, 97, 0.5);">
+  <p style="background: none; border: none; padding: 10px;">ROYAUME DE MIDGARD</p>
+</div>
 
-<p>Bienvenue sur mon memory</p>
+<div style="text-align: center; margin-bottom: 30px;">
+  <a href="/preview" style="color: #8b6f47; text-decoration: none; font-family: 'Cinzel', serif; transition: all 0.3s ease; font-size: 1em;">
+    👁️ Voir toutes les cartes disponibles
+  </a>
+</div>
 
-<button><a href="/game">Commencer la partie</a></button>
+<form action="/start" method="post">
+  <label>
+    Nom du Guerrier
+    <input type="text" name="username" placeholder="Entrez votre nom..." required>
+  </label>
+  
+  <label>
+    Niveau de Difficulté
+    <select name="pairs">
+      <?php for($i=3; $i<=12; $i++): ?>
+        <option value="<?=$i?>" <?=$i==6?'selected':''?>>
+          <?=$i?> paires <?=$i<=4?'(⚡ Facile)':($i<=8?'(⚔️ Normal)':'(🔥 Difficile)')?>
+        </option>
+      <?php endfor; ?>
+    </select>
+  </label>
+  
+  <button type="submit">⚡ Commencer la Quête ⚡</button>
+</form>
