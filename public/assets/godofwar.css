@@ -16,7 +16,7 @@
 
 body {
     font-family: 'Marcellus', serif;
-    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #2c1810 100%);
+    background: linear-gradient(135deg, #444c7f 0%, #303869 50%, #432518 100%);
     color: #d4c5b9;
     min-height: 100vh;
     padding: 20px;
@@ -42,7 +42,7 @@ body::before {
    HEADER & NAVIGATION
    ============================================ */
 header {
-    background: linear-gradient(90deg, rgba(15, 20, 40, 0.9) 0%, rgba(40, 25, 15, 0.9) 100%);
+    background: linear-gradient(90deg, rgba(25, 35, 77, 0.9) 0%, rgba(57, 34, 19, 0.9) 100%);
     padding: 20px 30px;
     border: 2px solid #8b6f47;
     border-radius: 10px;

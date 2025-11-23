@@ -10,7 +10,7 @@
   <?php foreach($cards as $c): ?>
     <div class="card" data-id="<?= $c['id'] ?>" data-value="<?= htmlspecialchars($c['value']) ?>">
       <div class="front">ᚱ</div>
-      <div class="back"><img src="/assets/img/<?=htmlspecialchars($c['value'])?>.png" alt="<?=htmlspecialchars($c['value'])?>"></div>
+      <div class="back"><img src="/assets/img/<?=htmlspecialchars($c['value'])?>.jpg" alt="<?=htmlspecialchars($c['value'])?>"></div>
     </div>
   <?php endforeach; ?>
 </div>

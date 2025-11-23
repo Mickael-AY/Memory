@@ -58,7 +58,7 @@
 <div class="preview-grid">
     <?php foreach ($cards as $key => $name): ?>
         <div class="preview-card">
-            <img src="/assets/img/<?= $key ?>.png" alt="<?= htmlspecialchars($name) ?>">
+            <img src="/assets/img/<?= $key ?>.jpg" alt="<?= htmlspecialchars($name) ?>">
             <p><?= htmlspecialchars($name) ?></p>
         </div>
     <?php endforeach; ?>
