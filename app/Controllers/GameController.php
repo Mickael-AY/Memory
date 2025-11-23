@@ -114,22 +114,22 @@ class GameController extends BaseController
     private function getAvailableValues(): array
     {
         return [
-            'kratos',      // Kratos
-            'atreus',      // Atreus
-            'axe',         // Hache Leviathan
-            'blades',      // Lames du Chaos
-            'yggdrasil',   // Arbre Yggdrasil
-            'draugr',      // Draugr
-            'fenrir',      // Loup Fenrir
-            'freya',       // Freya
-            'jormungandr', // Serpent Jörmungandr
-            'midgard',     // Symbole Midgard
-            'mimir',       // Tête de Mimir
-            'odin',        // Symbole Odin
-            'rune',        // Rune nordique
-            'thor',        // Mjolnir
-            'valkyrie',    // Valkyrie
-            'asgard'       // Asgard
+            'odin2',                     // Odin
+            'blades',                    // God of War
+            'axe',                       // Baldur
+            'blades2',                   // Lame du Chaos
+            'yggdrasil',                 // Yggdrasil
+            'draugr',                    // Angrboda
+            'fenrir',                    // Fenrir
+            'freya',                     // Freya
+            'jormungandr',               // Atreus
+            'midgard',                   // Colère de Kratos
+            'mimir',                     // Thors
+            'odin',                      // Jörmungandr
+            'rune',                      // Racknarök
+            'thor',                      // Kratos
+            'Creating-the-Valkyries',    // Valkyrie
+            'axe2'                       // Baldur
         ];
     }
 }
