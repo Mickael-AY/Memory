@@ -115,21 +115,21 @@ class GameController extends BaseController
     {
         return [
             'kratos',      // Kratos
+            'atreus',      // Atreus
             'axe',         // Hache Leviathan
             'blades',      // Lames du Chaos
-            'atreus',      // Atreus
-            'midgard',     // Symbole Midgard
             'yggdrasil',   // Arbre Yggdrasil
-            'thor',        // Mjolnir
-            'odin',        // Symbole Odin
-            'valkyrie',    // Valkyrie
             'draugr',      // Draugr
-            'jormungandr', // Serpent Jörmungandr
             'fenrir',      // Loup Fenrir
-            'rune',        // Rune nordique
-            'asgard',      // Asgard
+            'freya',       // Freya
+            'jormungandr', // Serpent Jörmungandr
+            'midgard',     // Symbole Midgard
             'mimir',       // Tête de Mimir
-            'freya'        // Freya
+            'odin',        // Symbole Odin
+            'rune',        // Rune nordique
+            'thor',        // Mjolnir
+            'valkyrie',    // Valkyrie
+            'asgard'       // Asgard
         ];
     }
 }

@@ -24,10 +24,10 @@
 
     .preview-card img {
         width: 120px;
-        height: 100px;
+        height: 150px;
         object-fit: contain;
         filter: drop-shadow(0 0 10px rgba(201, 169, 97, 0.5));
-        margin-bottom: 10px;
+        margin-bottom: auto;
        
     }
 
@@ -42,7 +42,7 @@
     }
 </style>
 
-<h1>⚔️ PREVIEW DES CARTES ⚔️</h1>
+<h1>⚔️ CARTES ⚔️</h1>
 
 <div style="text-align: center; margin-bottom: 30px;">
     <a href="/" style="display: inline-block; background: linear-gradient(135deg, #8b4513 0%, #5c2e0f 100%); color: #fff; padding: 15px 30px; border-radius: 10px; text-decoration: none; font-family: 'Cinzel', serif; font-weight: 600; border: 2px solid #c9a961; margin: 0 10px;">
