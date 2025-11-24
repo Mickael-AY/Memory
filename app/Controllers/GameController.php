@@ -129,7 +129,7 @@ class GameController extends BaseController
             'rune',                      // Racknarök
             'thor',                      // Kratos
             'Creating-the-Valkyries',    // Valkyrie
-            'axe2'                       // Baldur
+            'axe3'                       // Baldur
         ];
     }
 }

@@ -31,18 +31,18 @@ class HomeController extends BaseController
             'blades' => 'God of War',
             'axe' => 'Baldur',
             'blades2' => 'Lame du Chaos',
-            'yggdrasil' => 'Yggdrasil',
+            'yggdrasil' => 'Mimir',
             'draugr' => 'Angrboda',
             'fenrir' => 'Fenrir',
             'freya' => 'Freya',
             'jormungandr' => 'Atreus',
-            'midgard' => 'Colère de Kratos',
+            'midgard' => 'Realms',
             'mimir' => 'Thors',
             'odin' => 'Jörmungandr',
             'rune' => 'Racknarök',
             'thor' => 'Kratos',
             'Creating-the-Valkyries' => 'Valkyrie',
-            'axe2' => 'Baldur'
+            'axe3' => 'Hache '
         ];
         $this->render('home/preview', compact('cards'));
     }
