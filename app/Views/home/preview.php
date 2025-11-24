@@ -15,6 +15,10 @@
         border: 2px solid #8b6f47;
         border-radius: 10px;
         transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
     }
 
     .preview-card:hover {
@@ -23,12 +27,14 @@
     }
 
     .preview-card img {
-        width: 120px;
+        width: 150px;
         height: 150px;
-        object-fit: contain;
+        object-fit: cover;
+        object-position: center center;
+        border-radius: 8px;
         filter: drop-shadow(0 0 10px rgba(201, 169, 97, 0.5));
-        margin-bottom: auto;
-       
+        margin-bottom: 10px;
+        display: block;
     }
 
     .preview-card p {
