@@ -1,4 +1,4 @@
-<h2>⚡ QUÊTE EN COURS ⚡</h2>
+<h2> <img src="./assets/img/Lame-du-chaos.png" width="100" height="100" alt="Kratos"> QUÊTE EN COURS <img src="./assets/img/Hache.png" width="140" height="115" alt="Kratos"></h2>
 
 <div id="game-info">
   <span style="margin-right: 30px;">⚔️ Coups: <span id="moves"><?= $moves ?></span></span>
